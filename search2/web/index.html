@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenternet Search</title>
+<script>
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+</script>
+<style>
+  :root[data-theme="dark"] {
+    --bg: #0d1117; --panel: #161b22; --border: #30363d; --text: #c9d1d9;
+    --text-muted: #8b949e; --accent: #58a6ff; --accent-hover: #79c0ff;
+    --mark-bg: #e3b341; --mark-text: #000; --btn-bg: #238636; --btn-hover: #2ea043;
+    --input-bg: #0d1117;
+  }
+  :root[data-theme="light"] {
+    --bg: #ffffff; --panel: #f6f8fa; --border: #d0d7de; --text: #24292f;
+    --text-muted: #57606a; --accent: #0969da; --accent-hover: #0550ae;
+    --mark-bg: #ffd33d; --mark-text: #000; --btn-bg: #1f883d; --btn-hover: #1a7f37;
+    --input-bg: #ffffff;
+  }
+  :root[data-theme="electric-blue"] {
+    --bg: #001f3f; --panel: #003366; --border: #00509e; --text: #e6f2ff;
+    --text-muted: #80bfff; --accent: #00bfff; --accent-hover: #1e90ff;
+    --mark-bg: #00ffff; --mark-text: #000; --btn-bg: #00509e; --btn-hover: #007bff;
+    --input-bg: #001f3f;
+  }
+  :root[data-theme="neon-lime"] {
+    --bg: #0a1a0a; --panel: #1a2e1a; --border: #2b4d2b; --text: #ccffcc;
+    --text-muted: #80cc80; --accent: #39ff14; --accent-hover: #00ff00;
+    --mark-bg: #ccff00; --mark-text: #000; --btn-bg: #2b4d2b; --btn-hover: #39ff14;
+    --input-bg: #0a1a0a;
+  }
+  :root[data-theme="cyber-orange"] {
+    --bg: #1a0a00; --panel: #331a00; --border: #cc5200; --text: #ffcc99;
+    --text-muted: #cc8855; --accent: #ff6600; --accent-hover: #ff9933;
+    --mark-bg: #ffcc00; --mark-text: #000; --btn-bg: #cc5200; --btn-hover: #ff6600;
+    --input-bg: #1a0a00;
+  }
+  :root[data-theme="earth"], :root[data-theme="solar-system"], :root[data-theme="himalaya"], :root[data-theme="book"] {
+    --bg: #050a14; --panel: rgba(15, 25, 40, 0.85); --border: #1a365d; --text: #e6f2ff;
+    --text-muted: #80bfff; --accent: #4facfe; --accent-hover: #00f2fe;
+    --mark-bg: #00ffff; --mark-text: #000; --btn-bg: #1e3a8a; --btn-hover: #2563eb;
+    --input-bg: rgba(10, 20, 35, 0.9);
+  }
+  
+  :root[data-theme="earth"] body { background-image: url('/media/webp/earth.webp'); background-size: contain; background-position: center center; background-repeat: no-repeat; background-attachment: fixed; background-color: #050a14; }
+  :root[data-theme="solar-system"] body { background-image: url('/media/webp/solar-system.webp'); background-size: cover; background-position: center center; background-repeat: no-repeat; background-attachment: fixed; background-color: #000000; }
+  :root[data-theme="himalaya"] body { background-image: url('/media/webp/himalaya.webp'); background-size: cover; background-position: center center; background-repeat: no-repeat; background-attachment: fixed; background-color: #1a2a3a; }
+  :root[data-theme="book"] body { background-image: url('/media/webp/book.webp'); background-size: cover; background-position: center center; background-repeat: no-repeat; background-attachment: fixed; background-color: #1a0f0a; }
+  
+  :root[data-theme="earth"] .result, :root[data-theme="solar-system"] .result, :root[data-theme="himalaya"] .result, :root[data-theme="book"] .result,
+  :root[data-theme="earth"] .suggestions, :root[data-theme="solar-system"] .suggestions, :root[data-theme="himalaya"] .suggestions, :root[data-theme="book"] .suggestions {
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 32px 0 rgba(0,0,0,0.5);
+  }
+  :root[data-theme="earth"] .snippet-box, :root[data-theme="earth"] input[type=text],
+  :root[data-theme="solar-system"] .snippet-box, :root[data-theme="solar-system"] input[type=text],
+  :root[data-theme="himalaya"] .snippet-box, :root[data-theme="himalaya"] input[type=text],
+  :root[data-theme="book"] .snippet-box, :root[data-theme="book"] input[type=text] {
+    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; transition: background 0.3s, color 0.3s; overflow-x: hidden; background-color: var(--bg); }
+  .container { max-width: 840px; margin: 0 auto; padding: 32px 16px; }
+  
+  header { margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .header-top { display: flex; justify-content: space-between; align-items: center; }
+  .title-wrapper { display: flex; align-items: center; gap: 10px; }
+  
+  .lantern-icon { width: 24px; height: 24px; position: relative; transform-origin: top center; animation: swing 3s ease-in-out infinite; }
+  .lantern-icon::before { content: ''; position: absolute; top: 20%; left: 20%; width: 60%; height: 60%; background: radial-gradient(circle, #ffcc00, #ff6600, transparent); border-radius: 4px; box-shadow: 0 0 15px #ffcc00, 0 0 30px #ff6600; }
+  .lantern-icon::after { content: ''; position: absolute; top: 0; left: 48%; width: 4%; height: 20%; background: #c0c0c0; }
+  @keyframes swing { 0% { transform: rotate(0deg); } 25% { transform: rotate(15deg); } 75% { transform: rotate(-15deg); } 100% { transform: rotate(0deg); } }
+
+  h1.lantern-title { font-size: 26px; font-weight: 800; letter-spacing: -1px; display: flex; align-items: center; margin: 0; }
+  h1.lantern-title span { display: inline-block; background: linear-gradient(135deg, #ffcc00, #ff9933, #ff6600, #ffcc00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: 0 0 20px rgba(255, 153, 51, 0.4); animation: float 3s ease-in-out infinite; }
+  h1.lantern-title span:nth-child(1) { animation-delay: 0s; } h1.lantern-title span:nth-child(2) { animation-delay: 0.1s; } h1.lantern-title span:nth-child(3) { animation-delay: 0.2s; } h1.lantern-title span:nth-child(4) { animation-delay: 0.3s; } h1.lantern-title span:nth-child(5) { animation-delay: 0.4s; } h1.lantern-title span:nth-child(6) { animation-delay: 0.5s; } h1.lantern-title span:nth-child(7) { animation-delay: 0.6s; } h1.lantern-title span:nth-child(8) { animation-delay: 0.7s; } h1.lantern-title span:nth-child(9) { animation-delay: 0.8s; }
+
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+  .theme-toggle { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s; font-weight: 600; }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+  .search-box { position: relative; display: flex; gap: 8px; }
+  .input-wrapper { position: relative; flex: 1; display: flex; }
+  input[type=text] { flex: 1; background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 12px 40px 12px 16px; border-radius: 6px; font-size: 15px; outline: none; transition: border 0.2s, background 0.2s; }
+  input[type=text]:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(88,166,255,0.2); }
+  
+  .clear-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--text-muted); font-size: 18px; font-weight: bold; cursor: pointer; display: none; padding: 0 4px; }
+  .clear-btn:hover { color: var(--text); }
+
+  button[type=submit] { background: var(--btn-bg); color: #fff; border: none; padding: 0 20px; border-radius: 6px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.2s; }
+  button[type=submit]:hover { background: var(--btn-hover); }
+
+  .suggestions { position: absolute; top: 100%; left: 0; right: 80px; background: var(--panel); border: 1px solid var(--border); border-top: none; border-radius: 0 0 6px 6px; z-index: 100; display: none; max-height: 250px; overflow-y: auto; }
+  .suggestion-item { padding: 10px 16px; cursor: pointer; font-size: 14px; color: var(--text); }
+  .suggestion-item:hover, .suggestion-item.active { background: var(--border); color: var(--text); }
+  .suggestion-item b { color: var(--accent); font-weight: 600; }
+
+  .info-bar { display: flex; gap: 16px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; flex-wrap: wrap; }
+  .info-bar b { color: var(--text); }
+
+  .result { cursor: pointer; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; transition: border-color 0.2s, transform 0.2s; }
+  .result:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .result:hover { border-color: var(--text-muted); transform: translateY(-2px); }
+  
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+  .result-animate { animation: fadeInUp 0.4s ease-out forwards; opacity: 0; }
+  
+  .open-hint { color: var(--accent); font-size: 12px; margin-left: auto; }
+  .result-title { font-size: 16px; font-weight: bold; color: var(--accent); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border); }
+
+  /* Preview card: tipografi dokumen, bukan tampilan teks monospace. */
+  .snippet-box {
+    background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 13px 14px; color: var(--text); font-size: 13px; line-height: 1.55;
+    overflow: hidden; max-height: 190px; overflow-wrap: anywhere; position: relative;
+  }
+  .snippet-box::after {
+    content: ""; position: absolute; inset: auto 0 0; height: 28px;
+    background: linear-gradient(transparent, var(--input-bg)); pointer-events: none;
+  }
+  .snippet-box p { margin: 0 0 8px; }
+  .snippet-box p:last-child { margin-bottom: 0; }
+  .snippet-heading { display: block; font-weight: 750; color: var(--text); line-height: 1.3; margin: 9px 0 4px; }
+  .snippet-heading:first-child { margin-top: 0; }
+  .snippet-heading.level-2 { font-size: 15px; }
+  .snippet-heading.level-3 { font-size: 14px; }
+  .snippet-heading.level-4, .snippet-heading.level-5, .snippet-heading.level-6 { font-size: 13px; }
+  .snippet-box ul, .snippet-box ol { margin: 5px 0 9px; padding-left: 21px; }
+  .snippet-box li { margin: 2px 0; padding-left: 2px; }
+  .snippet-box blockquote { margin: 7px 0; padding: 5px 10px; border-left: 3px solid var(--accent); color: var(--text-muted); background: color-mix(in srgb, var(--panel) 70%, transparent); }
+  .snippet-box code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .92em; padding: 1px 4px; border-radius: 4px; background: var(--border); }
+  .snippet-box pre { margin: 7px 0; padding: 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); overflow-x: auto; white-space: pre; }
+  .snippet-box pre code { padding: 0; background: transparent; }
+  .snippet-table-wrap { max-width: 100%; overflow-x: auto; margin: 7px 0; }
+  .snippet-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  .snippet-table th, .snippet-table td { padding: 5px 7px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .snippet-table th { background: var(--panel); font-weight: 700; }
+  .snippet-box strong { color: var(--text); }
+  .snippet-box.expanded { max-height: none !important; overflow: visible !important; }
+  .snippet-box.expanded::after { display: none; }
+  .snippet-full { display: none; }
+  mark { background: var(--mark-bg); color: var(--mark-text); padding: 0 2px; border-radius: 2px; font-weight: 600; }
+  
+  .result-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .score { font-size: 12px; color: var(--text-muted); }
+  
+  .btn-toggle { background: transparent; border: 1px solid var(--border); color: #ffffff !important; padding: 4px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+  .btn-toggle:hover { background: var(--accent); border-color: var(--accent); }
+  
+  .typo { color: var(--text-muted); font-size: 13px; margin-bottom: 12px; }
+  .typo b { color: var(--text); }
+
+  .mapel-label {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px;
+    background: var(--border); color: var(--text-muted); border: 1px solid transparent;
+    display: inline-block; margin-left: 8px;
+  }
+
+  .document-modal { display:none; position:fixed; inset:0; z-index:9999; background:var(--bg); }
+  .document-modal.open { display:flex; flex-direction:column; }
+  .document-toolbar { min-height:54px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 16px; background:var(--panel); border-bottom:1px solid var(--border); color:var(--text); }
+  .document-close { border:1px solid var(--border); border-radius:7px; background:var(--input-bg); color:var(--text); padding:8px 13px; cursor:pointer; }
+  #document-frame { border:0; width:100%; flex:1; background:#0d1117; }
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div class="title-wrapper">
+          <div class="lantern-icon"></div>
+          <h1 class="lantern-title">
+            <span>L</span><span>e</span><span>n</span><span>t</span><span>e</span><span>r</span><span>n</span><span>e</span><span>t</span>
+          </h1>
+        </div>
+        <button class="theme-toggle" id="theme-btn" onclick="cycleTheme()">
+          <span id="theme-name">Dark</span>
+        </button>
+      </div>
+    </header>
+    
+    <div class="search-box" style="margin-bottom:24px;">
+      <form method="get" action="/" style="display:flex; flex:1; gap:8px;">
+        <div class="input-wrapper">
+          <input type="text" id="search-input" name="q" value="{{ query }}" placeholder="Cari dokumen..." autocomplete="off">
+          <button type="button" class="clear-btn" id="clear-btn" onclick="clearSearch()">X</button>
+        </div>
+        <button type="submit">Cari</button>
+      </form>
+      <div id="suggestions" class="suggestions"></div>
+    </div>
+
+    {{ typo_html }}
+
+    <div class="info-bar">
+      <span>Total: <b>{{ total }}</b></span>
+      <span>Hasil: <b>{{ n_results }}</b></span>
+      <span>Waktu: <b>{{ elapsed }}</b>s</span>
+    </div>
+
+    {{ results_html }}
+  </div>
+
+  <div id="document-modal" class="document-modal" aria-hidden="true">
+    <div class="document-toolbar">
+      <span id="document-title">Materi</span>
+      <button type="button" class="document-close" onclick="closeDocument()" aria-label="Tutup">✕ Tutup</button>
+    </div>
+    <iframe id="document-frame" title="Materi lengkap" loading="lazy"></iframe>
+  </div>
+
+  <script>
+    const themes = [
+      { id: 'dark', name: 'Dark' }, { id: 'light', name: 'Light' },
+      { id: 'electric-blue', name: 'Electric Blue' }, { id: 'neon-lime', name: 'Neon Lime' },
+      { id: 'cyber-orange', name: 'Cyber Orange' }, { id: 'earth', name: 'Earth' },
+      { id: 'solar-system', name: 'Solar System' }, { id: 'himalaya', name: 'Himalaya' },
+      { id: 'book', name: 'Book' }
+    ];
+    let currentThemeIndex = 0;
+
+    function updateThemeBtn() {
+      const currentThemeId = localStorage.getItem('theme') || 'dark';
+      const idx = themes.findIndex(t => t.id === currentThemeId);
+      if (idx !== -1) {
+        currentThemeIndex = idx;
+        document.getElementById('theme-name').innerText = themes[idx].name;
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+        currentThemeIndex = 0;
+        document.getElementById('theme-name').innerText = 'Dark';
+      }
+    }
+    function cycleTheme() {
+      currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+      const nextTheme = themes[currentThemeIndex];
+      document.documentElement.setAttribute('data-theme', nextTheme.id);
+      localStorage.setItem('theme', nextTheme.id);
+      updateThemeBtn();
+    }
+    updateThemeBtn();
+
+    const input = document.getElementById('search-input');
+    const clearBtn = document.getElementById('clear-btn');
+    function toggleClearBtn() { clearBtn.style.display = input.value.length > 0 ? 'block' : 'none'; }
+    input.addEventListener('input', toggleClearBtn);
+    toggleClearBtn();
+    function clearSearch() { input.value = ''; toggleClearBtn(); input.focus(); }
+
+    const suggestBox = document.getElementById('suggestions');
+    let currentFetch = null;
+    input.addEventListener('input', function() {
+      const q = this.value.trim();
+      if (q.length < 2) { suggestBox.style.display = 'none'; return; }
+      if (currentFetch) currentFetch.abort();
+      currentFetch = new AbortController();
+      const requestController = currentFetch;
+      fetch('/suggest?q=' + encodeURIComponent(q), { signal: requestController.signal })
+        .then(res => {
+          if (!res.ok) throw new Error('Autocomplete gagal: HTTP ' + res.status);
+          return res.json();
+        })
+        .then(data => {
+          // Abaikan respons lama jika pengguna sudah mengetik query baru.
+          if (requestController !== currentFetch) return;
+          if (!Array.isArray(data) || data.length === 0) {
+            suggestBox.style.display = 'none';
+            return;
+          }
+
+          suggestBox.replaceChildren();
+          data.forEach(word => {
+            if (typeof word !== 'string') return;
+            const div = document.createElement('div');
+            div.className = 'suggestion-item';
+
+            // Gunakan text node + <b>; jangan memasukkan teks dokumen lewat innerHTML.
+            const matchedLength = Math.min(q.length, word.length);
+            const strong = document.createElement('b');
+            strong.textContent = word.slice(0, matchedLength);
+            div.appendChild(strong);
+            div.appendChild(document.createTextNode(word.slice(matchedLength)));
+
+            div.addEventListener('click', function() {
+              input.value = word;
+              suggestBox.style.display = 'none';
+              toggleClearBtn();
+              input.form.requestSubmit();
+            });
+            suggestBox.appendChild(div);
+          });
+
+          suggestBox.style.display = suggestBox.childElementCount ? 'block' : 'none';
+        })
+        .catch(err => {
+          if (err.name !== 'AbortError') {
+            console.error(err);
+            suggestBox.style.display = 'none';
+          }
+        });
+    });
+    document.addEventListener('click', function(e) {
+      if (!input.contains(e.target) && !suggestBox.contains(e.target)) suggestBox.style.display = 'none';
+    });
+
+    const documentModal = document.getElementById('document-modal');
+    const documentFrame = document.getElementById('document-frame');
+    function openDocument(path) {
+      if (!path) return;
+      const cleanPath = path.replace(/^\/+/, '');
+      document.getElementById('document-title').textContent = cleanPath.split('/').slice(-2, -1)[0] || 'Materi';
+      documentFrame.src = '/view?path=' + encodeURIComponent(cleanPath);
+      documentModal.classList.add('open');
+      documentModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDocument() {
+      documentModal.classList.remove('open');
+      documentModal.setAttribute('aria-hidden', 'true');
+      documentFrame.src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeDocument(); });
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const results = document.querySelectorAll('.result');
+      results.forEach((el, index) => {
+        el.classList.add('result-animate');
+        el.style.animationDelay = (index * 0.1) + 's';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Materi</title>
+</head>
+<body>
+<main class="materi">
+<h1>HTML: HyperText Markup Language</h1>
+<h2>1. Pengertian Dan Peran</h2>
+<p>HTML adalah bahasa markup untuk menyusun struktur dan makna konten halaman web. HTML bukan bahasa pemrograman untuk logika umum; browser membaca elemen HTML lalu membangun Document Object Model (DOM).</p>
+<h2>2. Dokumen Dasar</h2>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Halaman Pertama&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Selamat Datang&lt;/h1&gt;
+  &lt;p&gt;Ini halaman web pertama saya.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><code>doctype</code> menyatakan mode HTML modern; <code>head</code> berisi metadata; <code>body</code> berisi konten yang ditampilkan.</p>
+<h2>3. Elemen Dan Atribut</h2>
+<p>Elemen biasanya terdiri atas tag pembuka, isi, dan tag penutup. Atribut memberi informasi tambahan, misalnya <code>href</code> pada tautan dan <code>src</code> pada gambar. Gunakan tanda kutip untuk nilai atribut.</p>
+<h2>4. Elemen Semantik</h2>
+<p>Gunakan <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code>, dan <code>footer</code> sesuai makna konten. Heading harus berurutan secara logis. Semantik membantu aksesibilitas, pemeliharaan, dan mesin pencari.</p>
+<h2>5. Teks, Tautan, Gambar, Dan Daftar</h2>
+<p><code>h1</code>–<code>h6</code> untuk heading; <code>p</code> untuk paragraf; <code>a</code> untuk tautan; <code>img</code> untuk gambar dengan <code>alt</code> bermakna; <code>ul</code>/<code>ol</code> dan <code>li</code> untuk daftar. Teks alternatif menjelaskan fungsi atau isi gambar bagi pengguna pembaca layar.</p>
+<h2>6. Tabel Dan Formulir</h2>
+<p>Gunakan tabel untuk data tabular, bukan untuk tata letak. Formulir memakai <code>label</code>, <code>input</code>, <code>select</code>, <code>textarea</code>, dan <code>button</code>. Hubungkan <code>label</code> ke kontrol melalui <code>for</code> dan <code>id</code>; pilih tipe input yang sesuai.</p>
+<h2>7. Validasi Dan Aksesibilitas</h2>
+<p>Pastikan struktur valid, setiap input memiliki label, tautan memiliki tujuan jelas, urutan heading masuk akal, dan halaman dapat digunakan dengan keyboard. Jangan memakai elemen semantik hanya demi tampilan.</p>
+<h2>8. Contoh Formulir</h2>
+<pre><code class="language-html">&lt;form action="/daftar" method="post"&gt;
+  &lt;label for="nama"&gt;Nama&lt;/label&gt;
+  &lt;input id="nama" name="nama" required&gt;
+  &lt;button type="submit"&gt;Kirim&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+<h2>9. Latihan</h2>
+<p>Buat halaman profil siswa berisi judul, navigasi, foto dengan alt, biodata, daftar hobi, dan formulir kontak. Uji dengan browser dan periksa struktur HTML.</p>
+<h2>6. Formulir dan Validasi</h2><p>Formulir mengumpulkan masukan pengguna. Elemen penting meliputi form, label, input, select, textarea, dan button. Pasangkan label dengan input menggunakan atribut for dan id agar mudah digunakan pembaca layar.</p><pre><code>&lt;form action="/daftar" method="post"&gt;
+  &lt;label for="nama"&gt;Nama:&lt;/label&gt;
+  &lt;input id="nama" name="nama" required&gt;
+  &lt;button type="submit"&gt;Kirim&lt;/button&gt;
+&lt;/form&gt;</code></pre><p>Atribut required, type="email", min, max, dan pattern membantu validasi di browser. Validasi sisi server tetap diperlukan karena validasi browser dapat dilewati.</p><h2>7. Multimedia: Gambar, Audio, dan Video</h2><p>Gunakan img dengan alt yang bermakna. Untuk video lokal gunakan video dengan controls dan source; tentukan type agar browser mengenali format media. Sediakan teks alternatif atau keterangan bila diperlukan.</p><pre><code>&lt;img src="media/foto.webp" alt="Contoh halaman web"&gt;
+&lt;video controls width="640"&gt;
+  &lt;source src="media/video.webm" type="video/webm"&gt;
+  Browser tidak mendukung video.
+&lt;/video&gt;</code></pre><h2>8. Tabel Data</h2><p>Tabel digunakan untuk data yang memiliki hubungan baris dan kolom. Gunakan caption, thead, tbody, th, dan td agar struktur tabel mudah dipahami. Jangan menggunakan tabel hanya untuk mengatur tata letak halaman.</p><pre><code>&lt;table&gt;
+  &lt;caption&gt;Nilai Siswa&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Nama&lt;/th&gt;&lt;th scope="col"&gt;Nilai&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Ayu&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre><h2>9. Aksesibilitas dan Semantik</h2><p>Pilih elemen berdasarkan maknanya: header, nav, main, section, article, aside, dan footer. Gunakan heading secara berurutan, teks tautan yang jelas, alt gambar, serta label formulir. Struktur semantik membantu teknologi bantu dan memudahkan pemeliharaan.</p><h2>10. Praktik Terbaik</h2><ul><li>Gunakan satu h1 utama untuk judul halaman dan susun subjudul secara logis.</li><li>Pisahkan struktur HTML, aturan CSS, dan perilaku JavaScript.</li><li>Gunakan nama file dan atribut yang jelas.</li><li>Periksa halaman pada layar ponsel dan desktop.</li><li>Uji tautan, formulir, media, dan aksesibilitas sebelum dipublikasikan.</li></ul></main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* Shared stylesheet for every material page. */
+:root { color-scheme: dark light; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(18px, 4vw, 56px); font: 16px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif; background: #0d1117; color: #e6edf3; }
+main.materi { max-width: 920px; margin: 0 auto; overflow-wrap: anywhere; }
+h1,h2,h3,h4,h5,h6 { line-height: 1.25; margin: 1.25em 0 .45em; color: #79c0ff; }
+h1 { font-size: 1.9rem; margin-top: .2em; } h2 { font-size: 1.5rem; } h3 { font-size: 1.2rem; }
+p { margin: .55em 0; } ul,ol { padding-left: 1.6rem; } li { margin: .22em 0; }
+a { color: #58a6ff; } img,video { max-width: 100%; height: auto; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; margin: 1rem 0; }
+th,td { border: 1px solid #30363d; padding: .55rem .7rem; text-align: left; } th { background: #161b22; }
+pre { overflow-x: auto; padding: 1rem; border-radius: 8px; background: #161b22; border: 1px solid #30363d; line-height: 1.5; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; } :not(pre) > code { padding: .12em .35em; border-radius: 4px; background: #30363d; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 3px solid #58a6ff; color: #b1bac4; }
+hr { border: 0; border-top: 1px solid #30363d; margin: 1.4rem 0; }
+@media (prefers-color-scheme: light) {
+ body { background: #fff; color: #24292f; } h1,h2,h3,h4,h5,h6 { color: #0969da; }
+ th { background: #f6f8fa; } pre { background: #f6f8fa; border-color: #d0d7de; }
+ :not(pre) > code { background: #f0f0f0; } th,td { border-color: #d0d7de; }
+}
+
+.materi-list { list-style: none; padding-left: 0; }
+.materi-list li { padding: .25rem 0; }
+.materi-list .depth-1 { padding-left: 1.2rem; }
+.materi-list .depth-2 { padding-left: 2.4rem; }
+.materi-list .depth-3 { padding-left: 3.6rem; }
+.materi-list .depth-4 { padding-left: 4.8rem; }
+.materi-list .depth-5 { padding-left: 6rem; }

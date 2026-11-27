@@ -1,0 +1,66 @@
+<!doctype html>
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Materi</title>
+</head>
+<body>
+<main class="materi">
+<h1>JavaScript: Dasar Pemrograman Web</h1>
+<h2>1. Pengertian Dan Peran</h2>
+<p>JavaScript adalah bahasa pemrograman yang dapat berjalan di browser dan lingkungan lain. Di web, JavaScript mengubah DOM, merespons peristiwa, memvalidasi input, dan berkomunikasi dengan layanan melalui API.</p>
+<h2>2. Menambahkan JavaScript</h2>
+<p>File eksternal dapat dipanggil dengan <code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code>. <code>defer</code> menjalankan skrip setelah dokumen selesai diparsing. Hindari menulis logika besar langsung di atribut HTML.</p>
+<h2>3. Variabel Dan Tipe Data</h2>
+<p>Gunakan <code>const</code> untuk binding yang tidak akan ditugaskan ulang dan <code>let</code> bila nilainya perlu berubah. Tipe dasar meliputi string, number, boolean, null, undefined, bigint, dan symbol; object mencakup array dan objek biasa.</p>
+<pre><code class="language-js">const nama = "Ayu";
+let nilai = 80;
+const lulus = nilai &gt;= 75;
+</code></pre>
+<h2>4. Operator Dan Percabangan</h2>
+<p>Operator aritmetika, perbandingan, logika, dan assignment membentuk ekspresi. Gunakan <code>===</code> untuk perbandingan ketat. <code>if/else</code> dan <code>switch</code> memilih alur berdasarkan kondisi.</p>
+<h2>5. Perulangan Dan Fungsi</h2>
+<p><code>for</code>, <code>while</code>, dan <code>for...of</code> mengulang pekerjaan. Fungsi mengemas tugas yang dapat digunakan kembali dan dapat menerima parameter serta mengembalikan nilai.</p>
+<pre><code class="language-js">function rataRata(a, b, c) {
+  return (a + b + c) / 3;
+}
+</code></pre>
+<h2>6. Array Dan Object</h2>
+<p>Array menyimpan urutan nilai; object menyimpan pasangan properti dan nilai. Metode seperti <code>map</code>, <code>filter</code>, dan <code>find</code> membantu mengolah array tanpa selalu menggunakan perulangan manual.</p>
+<h2>7. DOM Dan Event</h2>
+<p>Pilih elemen dengan <code>querySelector</code>, ubah teks dengan <code>textContent</code>, dan dengarkan tindakan pengguna dengan <code>addEventListener</code>. Hindari memasukkan teks pengguna melalui <code>innerHTML</code> tanpa sanitasi karena dapat membuka celah injeksi.</p>
+<pre><code class="language-js">const tombol = document.querySelector("#tombol");
+tombol.addEventListener("click", () =&gt; {
+  document.querySelector("#pesan").textContent = "Tombol diklik";
+});
+</code></pre>
+<h2>8. Asynchronous JavaScript</h2>
+<p>Promise mewakili hasil operasi yang selesai kemudian. <code>async/await</code> membuat alur asynchronous lebih mudah dibaca. Tangani kegagalan dengan <code>try/catch</code>; periksa status respons saat memakai <code>fetch</code>.</p>
+<h2>9. Debugging Dan Praktik Aman</h2>
+<p>Gunakan console, breakpoint, dan pesan error. Validasi input di sisi server juga diperlukan; validasi browser tidak cukup untuk keamanan. Jangan menyimpan kata sandi atau kunci rahasia di kode frontend.</p>
+<h2>10. Latihan</h2>
+<p>Buat penghitung nilai dengan input angka, tombol hitung, validasi rentang 0–100, dan pesan hasil. Pisahkan HTML, CSS, dan JavaScript.</p>
+<h2>8. DOM dan Manipulasi Halaman</h2><p>Document Object Model (DOM) merepresentasikan dokumen sebagai struktur objek. JavaScript dapat memilih elemen, membaca atau mengubah teks, atribut, dan class. Gunakan textContent untuk memasukkan teks biasa dari pengguna.</p><pre><code>const judul = document.querySelector("#judul");
+judul.textContent = "Materi JavaScript";
+judul.classList.add("aktif");</code></pre><h2>9. Event dan Interaksi</h2><p>Event adalah kejadian seperti click, input, submit, dan keydown. addEventListener memasang fungsi yang dijalankan ketika event terjadi. Untuk formulir, cegah pengiriman jika data belum valid.</p><pre><code>const tombol = document.querySelector("#tombol");
+tombol.addEventListener("click", () =&gt; {
+  console.log("Tombol ditekan");
+});</code></pre><h2>10. Array, Object, dan Pengolahan Data</h2><p>Array menyimpan kumpulan nilai berurutan. map menghasilkan array baru, filter memilih elemen yang memenuhi kondisi, dan find mengambil elemen pertama yang cocok. Object menyimpan data dalam pasangan key dan value.</p><pre><code>const nilai = [70, 85, 90];
+const lulus = nilai.filter(n =&gt; n &gt;= 75);
+const duaKali = nilai.map(n =&gt; n * 2);</code></pre><h2>11. Asynchronous JavaScript dan Fetch</h2><p>Operasi asynchronous tidak harus menghentikan seluruh alur program sambil menunggu hasil. Promise merepresentasikan hasil yang tersedia kemudian. async/await membuat kode asynchronous lebih mudah dibaca. Periksa response.ok dan tangani kesalahan jaringan.</p><pre><code>async function ambilData() {
+  try {
+    const response = await fetch("/api/data");
+    if (!response.ok) throw new Error("Permintaan gagal");
+    const data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}</code></pre><h2>12. Praktik Terbaik dan Keamanan</h2><ul><li>Gunakan const secara default dan let ketika nilai perlu ditugaskan ulang.</li><li>Gunakan === untuk perbandingan ketat.</li><li>Pisahkan kode ke fungsi kecil dengan nama yang jelas.</li><li>Jangan memasukkan input pengguna ke innerHTML tanpa sanitasi.</li><li>Tangani error dan uji kasus data kosong atau tidak valid.</li></ul></main>
+</body>
+</html>

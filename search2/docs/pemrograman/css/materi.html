@@ -1,0 +1,56 @@
+<!doctype html>
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Materi</title>
+</head>
+<body>
+<main class="materi">
+<h1>CSS: Cascading Style Sheets</h1>
+<h2>1. Pengertian</h2>
+<p>CSS mengatur presentasi halaman web, seperti warna, tipografi, jarak, tata letak, dan responsivitas. HTML membentuk struktur; CSS mengatur tampilan; JavaScript menambahkan perilaku interaktif.</p>
+<h2>2. Sintaks Dasar</h2>
+<pre><code class="language-css">p {
+  color: #222;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+</code></pre>
+<p>Aturan terdiri atas selector dan deklarasi. Setiap deklarasi memiliki properti dan nilai.</p>
+<h2>3. Cara Memasang CSS</h2>
+<p>Inline memakai atribut <code>style</code>; internal memakai elemen <code>style</code>; eksternal memakai file <code>.css</code> yang dihubungkan dengan <code>link</code>. CSS eksternal umumnya lebih mudah dirawat.</p>
+<h2>4. Selector Dan Specificity</h2>
+<p>Selector elemen memilih tag; <code>.kelas</code> memilih class; <code>#id</code> memilih id; selector atribut dan pseudo-class seperti <code>:hover</code> memilih kondisi tertentu. Ketika aturan bertentangan, cascade, origin, importance, specificity, dan urutan sumber menentukan hasil. Hindari penggunaan <code>!important</code> tanpa alasan kuat.</p>
+<h2>5. Box Model</h2>
+<p>Setiap kotak memiliki content, padding, border, dan margin. <code>box-sizing: border-box</code> membuat ukuran yang ditetapkan mencakup padding dan border, sehingga perhitungan layout lebih mudah.</p>
+<h2>6. Layout</h2>
+<p>Flexbox cocok untuk tata letak satu dimensi; CSS Grid cocok untuk baris dan kolom dua dimensi. Properti penting meliputi <code>display</code>, <code>gap</code>, <code>justify-content</code>, <code>align-items</code>, <code>grid-template-columns</code>, dan <code>max-width</code>.</p>
+<h2>7. Responsive Design</h2>
+<p>Gunakan unit relatif seperti <code>%</code>, <code>rem</code>, <code>vw</code> secara tepat, gambar fleksibel, dan media query. Contoh:</p>
+<pre><code class="language-css">.container { width: min(90%, 70rem); margin-inline: auto; }
+@media (max-width: 600px) {
+  .menu { flex-direction: column; }
+}
+</code></pre>
+<h2>8. Tipografi Dan Warna</h2>
+<p>Pilih ukuran teks yang terbaca, kontras warna yang memadai, jarak baris nyaman, dan font cadangan. Jangan menyampaikan informasi hanya melalui warna.</p>
+<h2>9. Debugging</h2>
+<p>Periksa ejaan selector/properti, kurung kurawal, urutan cascade, specificity, dan ukuran viewport. Gunakan Developer Tools browser untuk melihat aturan yang diterapkan.</p>
+<h2>10. Latihan</h2>
+<p>Buat stylesheet untuk halaman profil HTML: atur warna, font, kartu biodata, tombol, Flexbox/Grid, serta tampilan layar kecil.</p>
+<h2>8. Cascade, Inheritance, dan Specificity</h2><p>Cascade menentukan deklarasi mana yang diterapkan ketika beberapa aturan cocok pada elemen yang sama. Perhatikan origin, importance, specificity, dan urutan aturan. Sebagian properti seperti color diwariskan, sedangkan margin umumnya tidak.</p><pre><code>/* selector elemen */
+p { color: #222; }
+/* selector class */
+.notice { color: navy; }
+/* selector id */
+#utama { color: darkgreen; }</code></pre><h2>9. Variabel CSS dan Fungsi</h2><p>Custom properties menyimpan nilai yang dapat digunakan ulang. Deklarasikan biasanya pada :root lalu panggil dengan var(). Fungsi seperti calc(), min(), max(), dan clamp() membantu membuat ukuran fleksibel.</p><pre><code>:root { --warna-utama: #2563eb; --jarak: 1rem; }
+.button { background: var(--warna-utama); padding: var(--jarak); }
+.title { font-size: clamp(1.4rem, 3vw, 2.4rem); }</code></pre><h2>10. Transisi dan Transformasi</h2><p>transition mengatur perubahan nilai properti secara bertahap. transform dapat menggeser, memutar, atau mengubah skala elemen. Gunakan efek secukupnya dan pertimbangkan preferensi reduced motion pengguna.</p><pre><code>.card { transition: transform .2s ease, box-shadow .2s ease; }
+.card:hover { transform: translateY(-3px); }</code></pre><h2>11. Debugging CSS</h2><ul><li>Periksa apakah file CSS berhasil dimuat.</li><li>Pastikan selector benar-benar cocok dengan elemen.</li><li>Periksa cascade dan specificity ketika aturan tertimpa.</li><li>Gunakan developer tools browser untuk melihat computed styles.</li><li>Uji layout pada ukuran layar yang berbeda.</li></ul></main>
+</body>
+</html>
